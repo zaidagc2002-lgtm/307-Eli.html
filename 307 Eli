@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Eli 🌌</title>
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle at bottom, #020111 0%, #000000 100%);
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+}
+
+/* Título */
+h1 {
+    margin-top: 30px;
+    color: #9bdcff;
+    animation: fadeIn 2s;
+}
+
+p {
+    color: #ccc;
+}
+
+/* Estrellas */
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Planetas */
+.planet {
+    position: absolute;
+    border-radius: 50%;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100px); }
+}
+
+/* Galaxia */
+.galaxy {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #66ccff, transparent);
+    opacity: 0;
+    animation: appear 2s forwards;
+}
+
+/* Estrella final */
+.final-star {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    display: none;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #66ccff; }
+    to { text-shadow: 0 0 30px #ffffff; }
+}
+
+/* Mensaje */
+.message {
+    display: none;
+    font-size: 22px;
+    margin-top: 20px;
+    color: #9bdcff;
+    animation: fadeIn 2s;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Feliz 307 meses Eli 🌌</h1>
+<p>Toca el universo ✨</p>
+
+<div class="final-star" id="finalStar">⭐</div>
+
+<div class="message" id="message">
+💙 Felices 307 meses de vida a la princesa que hace feliz la mía 💙
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let step = 0;
+
+/* Activar música */
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+}, { once: true });
+
+document.body.addEventListener("click", () => {
+    step++;
+
+    if (step === 1) createStars(50);
+    if (step === 2) createPlanets();
+    if (step === 3) createGalaxy();
+    if (step === 4) showFinal();
+});
+
+/* Estrellas */
+function createStars(n) {
+    for (let i = 0; i < n; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        let size = Math.random() * 3 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.top = Math.random() * window.innerHeight + "px";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(star);
+    }
+}
+
+/* Planetas */
+function createPlanets() {
+    let colors = ["#66ccff", "#ff99cc", "#ccccff"];
+
+    for (let i = 0; i < 5; i++) {
+        let planet = document.createElement("div");
+        planet.className = "planet";
+        let size = Math.random() * 60 + 30;
+        planet.style.width = size + "px";
+        planet.style.height = size + "px";
+        planet.style.background = colors[Math.floor(Math.random() * colors.length)];
+        planet.style.top = Math.random() * window.innerHeight + "px";
+        planet.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(planet);
+    }
+}
+
+/* Galaxia */
+function createGalaxy() {
+    let galaxy = document.createElement("div");
+    galaxy.className = "galaxy";
+    galaxy.style.top = "30%";
+    galaxy.style.left = "40%";
+    document.body.appendChild(galaxy);
+}
+
+/* Final */
+function showFinal() {
+    document.getElementById("finalStar").style.display = "block";
+    document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
